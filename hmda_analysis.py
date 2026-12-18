@@ -25,6 +25,7 @@ outdir = Path("output")
 api = "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv"
 groups = ["White", "Black", "Hispanic", "Asian"]  # white is the reference group
 usecols = ["county_code", "derived_race", "derived_ethnicity", "action_taken",
+           "lien_status", "derived_dwelling_category",
            "loan_type", "occupancy_type", "business_or_commercial_purpose",
            "reverse_mortgage", "open-end_line_of_credit", "loan_amount",
            "income", "debt_to_income_ratio", "loan_to_value_ratio",
@@ -36,15 +37,15 @@ denialreasons = {"1": "Debt-to-income ratio", "2": "Employment history",
 
 
 # download data num 1
-# only first-lien, site-built, home-purchase apps where the lender made a decision
+# home-purchase apps where the lender made a decision
+# (the api only takes two filters, so lien and dwelling type get filtered in cleandata)
 def getdata(state, year):
     datadir.mkdir(exist_ok=True)
     path = datadir / f"hmda_{state}_{year}.csv"
     if path.exists():
         return path
     params = {"states": state, "years": year, "actions_taken": "1,2,3",
-              "loan_purposes": "1", "lien_statuses": "1",
-              "dwelling_categories": "Single Family (1-4 Units):Site-Built"}
+              "loan_purposes": "1"}
     url = f"{api}?{urlencode(params)}"
     print(f"Downloading {url}")
     pd.read_csv(url, usecols=usecols, dtype=str, low_memory=False).to_csv(path, index=False)
@@ -76,8 +77,10 @@ def ltvbucket(x):
 # clean data num 2
 def cleandata(raw):
     df = raw.copy()
-    # keep owner-occupied, drop business loans, reverse mortgages, and credit lines
+    # keep owner-occupied, first-lien, site-built; drop business loans, reverse mortgages, and credit lines
     df = df[(df["occupancy_type"] == "1")
+            & (df["lien_status"] == "1")
+            & (df["derived_dwelling_category"] == "Single Family (1-4 Units):Site-Built")
             & (df["business_or_commercial_purpose"] != "1")
             & (df["reverse_mortgage"] != "1")
             & (df["open-end_line_of_credit"] != "1")]
@@ -167,7 +170,7 @@ def main():
     ax.axhline(0, color="black", linewidth=0.8)
     ax.set_ylabel("Denial-rate gap vs. White applicants (pp)")
     ax.set_title(f"Home-purchase mortgage denial gaps, {args.state} {args.year}")
-    ax.legend(["Raw gap", "After controls"])
+    ax.legend(ax.containers, ["Raw gap", "After controls"])  # label the bars, not the zero line
     plt.tight_layout()
     plt.savefig(outdir / "denial_gaps.png", dpi=200)
 
