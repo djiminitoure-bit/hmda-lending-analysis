@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" font-family="Arial, sans-serif" font-size="15" fill="#222">
+<rect width="700" height="400" fill="#fff"/>
+<text x="20" y="32" font-size="18" font-weight="bold">Home-purchase mortgage denial gaps, Maryland 2024</text>
+<text x="20" y="56">Gap in denial rate compared with White applicants, in percentage points</text>
+<rect x="20" y="72" width="14" height="14" fill="#9aa5b1"/><text x="40" y="84">Raw gap</text>
+<rect x="120" y="72" width="14" height="14" fill="#1f4e79"/><text x="140" y="84">After controls</text>
+<g fill="#9aa5b1"><rect x="60" y="124" width="80" height="236"/><rect x="280" y="207.5" width="80" height="152.5"/><rect x="500" y="251.4" width="80" height="108.6"/></g>
+<g fill="#1f4e79"><rect x="142" y="226" width="80" height="134"/><rect x="362" y="281.2" width="80" height="78.8"/><rect x="582" y="269.3" width="80" height="90.7"/></g>
+<g text-anchor="middle"><text x="100" y="116">9.4</text><text x="182" y="218">5.4</text><text x="320" y="199">6.1</text><text x="402" y="273">3.2</text><text x="540" y="243">4.3</text><text x="622" y="261">3.6</text>
+<text x="141" y="384">Black</text><text x="361" y="384">Hispanic</text><text x="581" y="384">Asian</text></g>
+<path d="M20 360h660" stroke="#222"/>
+</svg>
